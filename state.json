@@ -133,11 +133,12 @@
   "SOLUSDT|1796425200000|esticada|esticada a favor, tirar a parte mais antiga (4 ficam)",
   "SOLUSDT|1796824800000|barrada|compra barrada: contra a tendência",
   "SOLUSDT|1796846400000|esticada|esticada a favor, tirar a parte mais antiga (3 ficam)",
-  "SOLUSDT|1797267600000|esticada|esticada a favor, tirar a parte mais antiga (2 ficam)"
+  "SOLUSDT|1797267600000|esticada|esticada a favor, tirar a parte mais antiga (2 ficam)",
+  "BTCUSDT|1797415200000|reforco|evento a favor, entrar parte 5/5 (stop 51100.2)"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 4 partes, 0.31R",
-  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 1 partes, -0.24R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.34R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.57R",
+  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 1 partes, 0.20R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.46R"
  }
 }
