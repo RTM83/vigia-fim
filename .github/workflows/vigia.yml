@@ -1,0 +1,29 @@
+name: Vigia FIM
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: vigia
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node run.js
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          FIM_ATIVOS: ${{ vars.FIM_ATIVOS }}
+      - name: Guardar estado
+        run: |
+          git config user.name "vigia-fim"
+          git config user.email "vigia-fim@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "estado do vigia" && git push)
