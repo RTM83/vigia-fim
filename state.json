@@ -138,8 +138,8 @@
   "ETHUSDT|1797433200000|reforco|evento a favor, entrar parte 2/5 (stop 1497.8)"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.44R",
-  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 2 partes, 0.11R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.48R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.25R",
+  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 2 partes, -0.22R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.36R"
  }
 }
