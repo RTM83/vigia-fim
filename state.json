@@ -139,11 +139,38 @@
   "ETHUSDT|1792022400000|perto|preço perto da borda de baixo 2403.7 (venda), operação pode surgir",
   "ETHUSDT|1792029600000|entrada|VENDA no rompimento da faixa em 2403.7, stop 2579.9 (risco 7.33%, 1ª de 5 partes)",
   "ETHUSDT|1792274400000|reforco|evento a favor, entrar parte 2/5 (stop 2579.9)",
-  "ETHUSDT|1793318400000|1r|andou 1R, levar o stop da 1ª parte para a entrada 2403.7"
+  "ETHUSDT|1793318400000|1r|andou 1R, levar o stop da 1ª parte para a entrada 2403.7",
+  "BTCUSDT|1792040400000|perto|preço perto da borda de baixo 80226.4 (venda), operação pode surgir",
+  "BTCUSDT|1792065600000|perto|preço perto da borda de baixo 80226.4 (venda), operação pode surgir",
+  "BTCUSDT|1792069200000|entrada|VENDA no rompimento da faixa em 80226.4, stop 84168.0 (risco 4.91%, 1ª de 5 partes)",
+  "ETHUSDT|1792339200000|perto|preço perto da borda de baixo 2356.8 (venda), operação pode surgir",
+  "ETHUSDT|1792350000000|entrada|VENDA no rompimento da faixa em 2356.8, stop 2494.0 (risco 5.82%, 1ª de 5 partes)",
+  "ETHUSDT|1792587600000|saida|saída no stop 2494.0",
+  "ETHUSDT|1792684800000|entrada|VENDA no rompimento da faixa em 2372.6, stop 2526.6 (risco 6.49%, 1ª de 5 partes)",
+  "ETHUSDT|1792796400000|reforco|evento a favor, entrar parte 2/5 (stop 2526.6)",
+  "ETHUSDT|1792854000000|reforco|evento a favor, entrar parte 3/5 (stop 2526.6)",
+  "ETHUSDT|1792911600000|reforco|evento a favor, entrar parte 4/5 (stop 2526.6)",
+  "ETHUSDT|1792922400000|reforco|evento a favor, entrar parte 5/5 (stop 2526.6)",
+  "ETHUSDT|1793318400000|1r|andou 1R, levar o stop da 1ª parte para a entrada 2372.6",
+  "ETHUSDT|1797516000000|barrada|compra barrada: contra a tendência",
+  "SOLUSDT|1792040400000|perto|preço perto da borda de baixo 100.620 (venda), operação pode surgir",
+  "SOLUSDT|1792065600000|perto|preço perto da borda de baixo 100.620 (venda), operação pode surgir",
+  "SOLUSDT|1792332000000|perto|preço perto da borda de baixo 100.910 (venda), operação pode surgir",
+  "SOLUSDT|1792339200000|perto|preço perto da borda de baixo 101.250 (venda), operação pode surgir",
+  "SOLUSDT|1792350000000|entrada|VENDA no rompimento da faixa em 101.250, stop 107.440 (risco 6.11%, 1ª de 5 partes)",
+  "SOLUSDT|1792504800000|saida|saída no stop 107.440",
+  "SOLUSDT|1792652400000|perto|preço perto da borda de baixo 103.540 (venda), operação pode surgir",
+  "SOLUSDT|1792684800000|entrada|VENDA no rompimento da faixa em 103.550, stop 109.200 (risco 5.46%, 1ª de 5 partes)",
+  "SOLUSDT|1792796400000|reforco|evento a favor, entrar parte 2/5 (stop 109.200)",
+  "SOLUSDT|1792828800000|reforco|evento a favor, entrar parte 3/5 (stop 109.200)",
+  "SOLUSDT|1792854000000|reforco|evento a favor, entrar parte 4/5 (stop 109.200)",
+  "SOLUSDT|1792987200000|reforco|evento a favor, entrar parte 5/5 (stop 109.200)",
+  "SOLUSDT|1793304000000|1r|andou 1R, levar o stop da 1ª parte para a entrada 103.550",
+  "SOLUSDT|1795280400000|saida|prazo de 30 dias, encerrar"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.21R",
-  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 2 partes, -0.30R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.27R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.17R",
+  "ETHUSDT": "VENDIDO desde 1366.6, stop 1497.8, 2 partes, -0.74R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.18R"
  }
 }
