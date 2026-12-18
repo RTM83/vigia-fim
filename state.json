@@ -172,11 +172,13 @@
   "SOLUSDT|1797526800000|barrada|compra barrada: contra a tendência",
   "BTCUSDT|1792339200000|perto|preço perto da borda de baixo 80809.3 (venda), operação pode surgir",
   "BTCUSDT|1792350000000|entrada|VENDA no rompimento da faixa em 80809.3, stop 82940.8 (risco 2.64%, 1ª de 5 partes)",
-  "BTCUSDT|1792393200000|saida|saída no stop 82940.8"
+  "BTCUSDT|1792393200000|saida|saída no stop 82940.8",
+  "ETHUSDT|1797609600000|barrada|compra barrada: contra a tendência",
+  "ETHUSDT|1797616800000|barrada|compra barrada: contra a tendência"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.26R",
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.11R",
   "ETHUSDT": "sem posição; faixa 1304.5–1508.5",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.34R"
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.11R"
  }
 }
