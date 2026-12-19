@@ -185,8 +185,8 @@
   "SOLUSDT|1797692400000|barrada|compra barrada: contra a tendência"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.17R",
-  "ETHUSDT": "COMPRADO desde 1539.8, stop 1304.5, 1 partes, 0.04R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 0.91R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.19R",
+  "ETHUSDT": "COMPRADO desde 1539.8, stop 1304.5, 1 partes, 0.11R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 0.86R"
  }
 }
