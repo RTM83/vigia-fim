@@ -188,8 +188,8 @@
   "BTCUSDT|1797778800000|esticada|esticada a favor, tirar a parte mais antiga (4 ficam)"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.04R",
-  "ETHUSDT": "COMPRADO desde 1539.8, stop 1304.5, 2 partes, -0.01R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 0.94R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.04R",
+  "ETHUSDT": "COMPRADO desde 1539.8, stop 1304.5, 2 partes, -0.07R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.02R"
  }
 }
