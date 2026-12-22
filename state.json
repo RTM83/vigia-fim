@@ -195,8 +195,8 @@
   "ETHUSDT|1797883200000|entrada|VENDA no rompimento da faixa em 1470.0, stop 1590.0 (risco 8.16%, 1ª de 5 partes)"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.24R",
-  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 1 partes, -0.09R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.11R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.08R",
+  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 1 partes, -0.31R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.09R"
  }
 }
