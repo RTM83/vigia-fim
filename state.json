@@ -193,11 +193,13 @@
   "BTCUSDT|1792504800000|entrada|COMPRA no rompimento da faixa em 83158.0, stop 80684.4 (risco 2.97%, 1ª de 5 partes)",
   "BTCUSDT|1792591200000|reforco|evento a favor, entrar parte 2/5 (stop 80684.4)",
   "ETHUSDT|1797883200000|entrada|VENDA no rompimento da faixa em 1470.0, stop 1590.0 (risco 8.16%, 1ª de 5 partes)",
-  "ETHUSDT|1797919200000|reforco|evento a favor, entrar parte 2/5 (stop 1590.0)"
+  "ETHUSDT|1797919200000|reforco|evento a favor, entrar parte 2/5 (stop 1590.0)",
+  "BTCUSDT|1797973200000|barrada|compra barrada: contra a tendência",
+  "SOLUSDT|1797976800000|barrada|compra barrada: contra a tendência"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, 0.21R",
-  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 2 partes, 0.04R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.18R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.47R",
+  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 2 partes, -0.73R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 0.76R"
  }
 }
