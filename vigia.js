@@ -2,7 +2,7 @@
 // O GitHub atrasa muito os horários marcados, então cada execução fica acordada enquanto houver o que vigiar.
 const fs = require('fs');
 const { execSync, spawnSync } = require('child_process');
-const { fimathe, ny, diaDeAbertura, PASSO } = require('./fimathe.js');
+const { fimathe, ny, diaDeAbertura, PASSO, MINIMO } = require('./fimathe.js');
 
 const ESTADO = 'fimathe.json', MOEDA = 'xyz:GOLD', TAXA = 0.18, TAXA_LIMITE = 0.12; // % até o stop na Hyperliquid, entrando a mercado e com ordem limite
 const FERIADOS = ['2026-12-24', '2026-12-31', '2027-03-25']; // véspera de Natal, de Ano-Novo e da Sexta-feira Santa
@@ -12,6 +12,7 @@ const espera = ms => new Promise(r => setTimeout(r, ms));
 const hora = t => new Date(t).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
 const pr = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const pc = v => (v >= 0 ? '+' : '') + v.toFixed(2).replace('.', ',') + '%';
+const alt = v => (Math.floor(v * 100 + 1e-9) / 100).toFixed(2).replace('.', ',') + '%';
 const lado = q => q === 1 ? 'COMPRA' : 'VENDA';
 
 async function velas(desde) {
@@ -24,7 +25,8 @@ async function velas(desde) {
 }
 
 function texto(e) {
-  if (e.tipo === 'canal') return ['Canal pronto', 'low', `Canal do ouro de ${pr(e.B)} a ${pr(e.T)}. Esperando sair dele.`];
+  if (e.tipo === 'canal') return ['Canal pronto', 'low', `Canal do ouro de ${pr(e.B)} a ${pr(e.T)} (${alt(e.alt)} do preço). Esperando sair dele.`];
+  if (e.tipo === 'curto') return ['Canal curto, hoje não opera', 'default', `Canal do ouro de ${pr(e.B)} a ${pr(e.T)}: ${alt(e.alt)} do preço, abaixo do mínimo de ${alt(MINIMO)}. Próxima chance na próxima abertura.`];
   if (e.tipo === 'ciclo') return ['Prepare-se', 'default', `1º ciclo para ${e.lado === 1 ? 'cima' : 'baixo'}. Se uma vela de 5 min fechar acima de ${pr(e.topo)}, a ordem limite de compra vai nesse preço. Se fechar abaixo de ${pr(e.fundo)}, a de venda vai nesse.`];
   if (e.tipo === 'perdeu') return ['Sem entrada', 'default', 'O preço já passou do alvo na vela do rompimento. Hoje não entra.'];
   if (e.tipo === 'executada') return ['Ordem executada', 'high', `${lado(e.q)} em ${pr(e.e)}. Stop ${pr(e.st)}, alvo ${pr(e.alvo)}.`];
