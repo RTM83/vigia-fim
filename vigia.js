@@ -4,7 +4,7 @@ const fs = require('fs');
 const { execSync, spawnSync } = require('child_process');
 const { fimathe, ny, diaDeAbertura, PASSO } = require('./fimathe.js');
 
-const ESTADO = 'fimathe.json', MOEDA = 'xyz:GOLD', TAXA = 0.18; // % ida e volta a mercado na Hyperliquid
+const ESTADO = 'fimathe.json', MOEDA = 'xyz:GOLD', TAXA = 0.18, TAXA_LIMITE = 0.12; // % até o stop na Hyperliquid, entrando a mercado e com ordem limite
 const FERIADOS = ['2026-12-24', '2026-12-31', '2027-03-25']; // véspera de Natal, de Ano-Novo e da Sexta-feira Santa
 const LIMITE = Date.now() + 5.5 * 3600e3; // o GitHub derruba com 6 h
 const TESTE = process.env.TESTE === 'true', FIM_LIGADO = process.env.FIM_LIGADO === 'sim';
@@ -25,14 +25,15 @@ async function velas(desde) {
 
 function texto(e) {
   if (e.tipo === 'canal') return ['Canal pronto', 'low', `Canal do ouro de ${pr(e.B)} a ${pr(e.T)}. Esperando sair dele.`];
-  if (e.tipo === 'ciclo') return ['Prepare-se', 'default', `1º ciclo para ${e.lado === 1 ? 'cima' : 'baixo'}. Compra se a vela de 5 min fechar acima de ${pr(e.topo)}. Venda se fechar abaixo de ${pr(e.fundo)}.`];
+  if (e.tipo === 'ciclo') return ['Prepare-se', 'default', `1º ciclo para ${e.lado === 1 ? 'cima' : 'baixo'}. Se uma vela de 5 min fechar acima de ${pr(e.topo)}, a ordem limite de compra vai nesse preço. Se fechar abaixo de ${pr(e.fundo)}, a de venda vai nesse.`];
   if (e.tipo === 'perdeu') return ['Sem entrada', 'default', 'O preço já passou do alvo na vela do rompimento. Hoje não entra.'];
-  if (e.tipo === 'entrada') {
+  if (e.tipo === 'executada') return ['Ordem executada', 'high', `${lado(e.q)} em ${pr(e.e)}. Stop ${pr(e.st)}, alvo ${pr(e.alvo)}.`];
+  if (e.tipo === 'cancelada') return ['Cancele a ordem', 'high', e.motivo === 'alvo' ? `O preço foi ao alvo sem voltar a ${pr(e.e)}. Não corra atrás.` : 'Chegou uma nova abertura e o preço não voltou à borda.'];
+  if (e.tipo === 'ordem' || e.tipo === 'entrada') {
     const dist = Math.abs(e.ref - e.st) / e.ref * 100;
-    return [`${e.inv ? 'INVERTE: ' : ''}${lado(e.q)} no ouro`, 'high',
-      `${lado(e.q)} a mercado perto de ${pr(e.ref)}\nStop ${pr(e.st)} (${dist.toFixed(2).replace('.', ',')}%)\nAlvo ${pr(e.alvo)}\n` +
-      `Com 1% de risco: posição de US$ ${Math.round(100 / (dist + TAXA))} para cada US$ 100 de saldo.` +
-      (e.grande ? '\nVela gigante: o Marcelo não entraria.' : '')];
+    return [e.inv ? `INVERTE: ${lado(e.q)} no ouro` : `Ordem limite de ${lado(e.q)}`, 'high',
+      (e.inv ? `${lado(e.q)} a mercado perto de ${pr(e.ref)}` : `${lado(e.q)} com ordem LIMITE em ${pr(e.ref)}, para quando o preço voltar`) + `\nStop ${pr(e.st)} (${dist.toFixed(2).replace('.', ',')}%)\nAlvo ${pr(e.alvo)}\n` +
+      `Com 1% de risco: posição de US$ ${Math.round(100 / (dist + (e.inv ? TAXA : TAXA_LIMITE)))} para cada US$ 100 de saldo.`];
   }
   return [e.bateu ? 'Bateu no alvo' : 'Bateu no stop', 'high', `${lado(e.q)}${e.inv ? ' (inversão)' : ''} saiu em ${pr(e.x)}: ${pc(e.g)} do preço, sem taxa.`];
 }
@@ -57,7 +58,7 @@ const vistos = new Set(est.vistos);
 
 function guarda() {
   est.vistos = [...vistos].slice(-300);
-  for (const k of Object.keys(est.travado)) if (+k < Date.now() - 20 * 864e5) delete est.travado[k];
+  for (const k of Object.keys(est.travado)) if (+k.replace('c', '') < Date.now() - 20 * 864e5) delete est.travado[k];
   fs.writeFileSync(ESTADO, JSON.stringify(est, null, 1));
   if (!process.env.GITHUB_ACTIONS) return;
   try {
@@ -65,7 +66,7 @@ function guarda() {
   } catch { console.error('não consegui guardar o estado agora'); }
 }
 
-const chave = e => `${e.tipo}|${e.tipo === 'entrada' || e.tipo === 'saida' ? e.tEnt : e.t}`;
+const chave = e => `${e.tipo}|${['ordem', 'executada', 'cancelada', 'entrada', 'saida'].includes(e.tipo) ? e.tEnt : e.t}`;
 
 async function avisaNovos(ev) {
   let mudou = false;
@@ -79,6 +80,7 @@ async function avisaNovos(ev) {
       console.log(new Date().toISOString(), e.tipo);
     }
     vistos.add(k); mudou = true;
+    if (e.tipo === 'cancelada' && e.vela) est.travado['c' + e.tEnt] = e.vela;
     if (e.tipo === 'saida') est.travado[e.tEnt] = { vela: e.vela, x: e.x, bateu: e.bateu };
   }
   if (mudou) guarda();
@@ -124,7 +126,7 @@ async function continuaEmOutra() {
     if (!precisaVigiar(fase)) break;
     if (Date.now() > LIMITE) { await continuaEmOutra(); break; }
     // na operação olha a cada 20 s; antes dela, logo depois de cada vela fechar
-    await espera(fase === 4 || erros ? 20e3 : PASSO - Date.now() % PASSO + 4e3);
+    await espera(fase >= 4 || erros ? 20e3 : PASSO - Date.now() % PASSO + 4e3);
   }
   guarda();
   console.log('fim da execução, fase', fase);
