@@ -202,11 +202,13 @@
   "BTCUSDT|1792540800000|perto|preço perto da borda de cima 83439.0 (compra), operação pode surgir",
   "BTCUSDT|1792584000000|perto|preço perto da borda de cima 83713.9 (compra), operação pode surgir",
   "BTCUSDT|1792587600000|entrada|COMPRA no rompimento da faixa em 83713.9, stop 80684.4 (risco 3.62%, 1ª de 5 partes)",
-  "BTCUSDT|1792594800000|reforco|evento a favor, entrar parte 2/5 (stop 80684.4)"
+  "BTCUSDT|1792594800000|reforco|evento a favor, entrar parte 2/5 (stop 80684.4)",
+  "BTCUSDT|1792598400000|perto|preço perto da borda de cima 84828.0 (compra), operação pode surgir",
+  "BTCUSDT|1792605600000|entrada|COMPRA no rompimento da faixa em 84828.0, stop 80684.4 (risco 4.88%, 1ª de 5 partes)"
  ],
  "status": {
-  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.16R",
-  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 2 partes, -0.40R",
-  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 1.01R"
+  "BTCUSDT": "VENDIDO desde 46191.1, stop 51100.2, 5 partes, -0.19R",
+  "ETHUSDT": "VENDIDO desde 1470.0, stop 1590.0, 2 partes, -0.50R",
+  "SOLUSDT": "VENDIDO desde 68.7, stop 78.5, 5 partes, 0.99R"
  }
 }
