@@ -1,8 +1,9 @@
 // Regra do vídeo do Marcelo Ferreira (Fimathe) no ouro, 5 min. Mesma conta do indicador do TradingView.
 // 4 velas a partir da abertura (18h de Nova York) = canal; saiu do canal, copia a altura = 1º ciclo;
 // fechou fora da caixa, põe ordem LIMITE na borda rompida; stop no outro lado da caixa; alvo à mesma distância menos 10%.
+// Canal menor que 0,20% do preço (MINIMO): não opera nessa abertura.
 // Se for ao alvo sem voltar à borda, cancela. No stop, inverte 1 vez a mercado.
-const PASSO = 5 * 60e3, SANTO = 0.1;
+const PASSO = 5 * 60e3, SANTO = 0.1, MINIMO = 0.2;
 const nyFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 function ny(t) {
   const p = Object.fromEntries(nyFmt.formatToParts(t).map(x => [x.type, x.value]));
@@ -49,7 +50,12 @@ function fimathe(V, agora, feriados = [], travado = {}) {
     if (!fechou) break;
     if (est === 1) {
       n++; T = Math.max(T, v.h); B = Math.min(B, v.l);
-      if (n === 4) { H = T - B; est = H > 0 ? 2 : 0; if (est) avisa('canal', tFim); }
+      if (n === 4) {
+        H = T - B;
+        const alt = H / v.c * 100;
+        est = H > 0 && alt >= MINIMO ? 2 : 0;
+        avisa(est ? 'canal' : 'curto', tFim, { alt });
+      }
     } else if (est === 2 || est === 3) {
       if (est === 2 && (v.c > T || v.c < B)) {
         const lado = v.c > T ? 1 : -1;
@@ -67,4 +73,4 @@ function fimathe(V, agora, feriados = [], travado = {}) {
   }
   return { ev, ops, est };
 }
-module.exports = { fimathe, ny, diaDeAbertura, PASSO };
+module.exports = { fimathe, ny, diaDeAbertura, PASSO, MINIMO };
